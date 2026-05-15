@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salim Agency — Digital Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B08D57; --gold-light: #D4B483;
+    --dark: #0E0E0C; --dark-2: #1A1A17;
+    --offwhite: #F5F2EC; --muted: #8A8880;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--offwhite); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid rgba(176,141,87,0.15);
+    background: rgba(14,14,12,0.9); backdrop-filter: blur(12px);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; letter-spacing: 0.15em; color: var(--offwhite); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-cta { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid var(--gold); color: var(--gold); padding: 0.6rem 1.5rem; cursor: pointer; background: none; transition: all 0.3s; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; right: 0; width: 55%; height: 100%; background: linear-gradient(135deg, transparent 0%, rgba(176,141,87,0.04) 100%); border-left: 1px solid rgba(176,141,87,0.1); }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem; animation: fadeUp 1s 0.2s ease both; }
+  .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); }
+  .hero-title { font-family: var(--serif); font-size: clamp(3.2rem, 6.5vw, 5.5rem); font-weight: 300; line-height: 1.1; max-width: 720px; margin-bottom: 2rem; animation: fadeUp 1s 0.4s ease both; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 460px; margin-bottom: 3rem; animation: fadeUp 1s 0.6s ease both; }
+  .hero-actions { display: flex; gap: 1.5rem; align-items: center; animation: fadeUp 1s 0.8s ease both; }
+  .btn-primary { background: var(--gold); color: var(--dark); padding: 1rem 2.5rem; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
+  .btn-ghost:hover { color: var(--offwhite); }
+  .hero-line { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); width: 1px; height: 200px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); animation: fadeUp 1.5s 1s ease both; }
+
+  /* MARQUEE */
+  .marquee-wrap { border-top: 1px solid rgba(176,141,87,0.15); border-bottom: 1px solid rgba(176,141,87,0.15); padding: 1.2rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; animation: marquee 22s linear infinite; }
+  .marquee-track span { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); padding: 0 3rem; }
+  .marquee-track span.accent { color: var(--gold); padding: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid rgba(176,141,87,0.15); }
+  .stat { padding: 2.5rem; border-right: 1px solid rgba(176,141,87,0.15); transition: background 0.3s; }
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: rgba(176,141,87,0.04); }
+  .stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--gold-light); line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  /* SERVICES */
+  .services { padding: 8rem 4rem; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 5rem; }
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.2; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .services-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(176,141,87,0.12); margin-bottom: 1px; }
+  .services-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(176,141,87,0.12); }
+  .service-card { background: var(--dark); padding: 3rem 2.5rem; transition: background 0.4s; position: relative; overflow: hidden; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.4s; }
+  .service-card:hover { background: var(--dark-2); }
+  .service-card:hover::after { width: 100%; }
+  .service-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); margin-bottom: 1.5rem; opacity: 0.6; }
+  .service-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.8rem; line-height: 1.3; }
+  .service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.8; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .service-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(176,141,87,0.3); padding: 0.3rem 0.7rem; }
+
+  /* PROCESS */
+  .process { padding: 8rem 4rem; border-top: 1px solid rgba(176,141,87,0.15); background: var(--dark-2); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 5rem; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 1.2rem; left: 10%; right: 10%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent); opacity: 0.3; }
+  .process-step { padding: 0 1.5rem; text-align: center; }
+  .step-circle { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.9rem; color: var(--gold); margin: 0 auto 1.5rem; background: var(--dark-2); position: relative; z-index: 1; }
+  .step-title { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.75rem; }
+  .step-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+
+  /* ABOUT */
+  .about { padding: 8rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; border-top: 1px solid rgba(176,141,87,0.15); }
+  .about-quote { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 300; font-style: italic; color: var(--gold-light); line-height: 1.6; padding-left: 2rem; border-left: 1px solid var(--gold); }
+  .about-text p { font-size: 0.9375rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.5rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 8rem 4rem; border-top: 1px solid rgba(176,141,87,0.15); }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem; }
+  .testi-card { padding: 2.5rem; border: 1px solid rgba(176,141,87,0.15); transition: border-color 0.3s; }
+  .testi-card:hover { border-color: rgba(176,141,87,0.4); }
+  .testi-quote { font-family: var(--serif); font-size: 1.1rem; font-style: italic; line-height: 1.7; margin-bottom: 2rem; color: #D4C9B8; }
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(176,141,87,0.2); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.9rem; color: var(--gold-light); flex-shrink: 0; }
+  .testi-name { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+  .testi-role { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* CONTACT FORM */
+  .contact { padding: 8rem 4rem; border-top: 1px solid rgba(176,141,87,0.15); background: var(--dark-2); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .contact-left h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; }
+  .contact-left h2 em { font-style: italic; color: var(--gold-light); }
+  .contact-left p { font-size: 0.9375rem; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.875rem; color: var(--muted); }
+  .contact-detail strong { color: var(--offwhite); font-weight: 400; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(176,141,87,0.2);
+    color: var(--offwhite); font-family: var(--sans); font-size: 0.9rem; font-weight: 300;
+    padding: 0.85rem 1rem; outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--dark-2); color: var(--offwhite); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit { width: 100%; background: var(--gold); color: var(--dark); padding: 1rem; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; border: none; cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; }
+  .form-submit:hover { background: var(--gold-light); }
+  .form-success { display: none; padding: 1.5rem; border: 1px solid rgba(176,141,87,0.4); text-align: center; }
+  .form-success p { font-family: var(--serif); font-size: 1.2rem; font-style: italic; color: var(--gold-light); }
+
+  /* CTA */
+  .cta-section { padding: 10rem 4rem; text-align: center; border-top: 1px solid rgba(176,141,87,0.15); position: relative; overflow: hidden; }
+  .cta-section::before { content: 'S'; position: absolute; font-family: var(--serif); font-size: 40vw; font-weight: 300; color: rgba(176,141,87,0.03); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; line-height: 1; }
+  .cta-eyebrow { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
+  .cta-title { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.15; max-width: 700px; margin: 0 auto 2.5rem; }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-sub { font-size: 0.9375rem; color: var(--muted); max-width: 420px; margin: 0 auto 3.5rem; line-height: 1.8; }
+
+  /* FOOTER */
+  footer { padding: 3rem 4rem; border-top: 1px solid rgba(176,141,87,0.15); display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.15em; color: var(--muted); }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); opacity: 0.6; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-line { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; border-bottom: 1px solid rgba(176,141,87,0.15); }
+    .services { padding: 4rem 1.5rem; }
+    .services-top { grid-template-columns: 1fr; }
+    .services-bottom { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .process { padding: 4rem 1.5rem; }
+    .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    .about { padding: 4rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
+    .testimonials { padding: 4rem 1.5rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact { padding: 4rem 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .cta-section { padding: 6rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Salim<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Proposal</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag">
+      <div class="hero-dot"></div>
+      <span class="hero-eyebrow">Digital Marketing Agency</span>
+    </div>
+    <h1 class="hero-title">
+      We grow brands that <em>deserve</em> to be seen.
+    </h1>
+    <p class="hero-sub">
+      Salim Agency is a full-service digital marketing agency helping ambitious brands build visibility, drive conversions, and own their market.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Growing →</a>
+      <a href="#services" class="btn-ghost">See Our Services</a>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Marketing Strategy</span> <span class="accent">✦</span>
+    <span>Social Media Management</span> <span class="accent">✦</span>
+    <span>Content Creation</span> <span class="accent">✦</span>
+    <span>Paid Media</span> <span class="accent">✦</span>
+    <span>Analytics</span> <span class="accent">✦</span>
+    <span>Marketing Strategy</span> <span class="accent">✦</span>
+    <span>Social Media Management</span> <span class="accent">✦</span>
+    <span>Content Creation</span> <span class="accent">✦</span>
+    <span>Paid Media</span> <span class="accent">✦</span>
+    <span>Analytics</span> <span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Brands Scaled</div></div>
+  <div class="stat"><div class="stat-num">4.8×</div><div class="stat-label">Avg. ROAS Delivered</div></div>
+  <div class="stat"><div class="stat-num">$60M</div><div class="stat-label">Ad Spend Managed</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Retention</div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">Five services, <em>one goal</em> — your growth</h2>
+    </div>
+  </div>
+  <div class="services-top">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-title">Marketing Strategy</h3>
+      <p class="service-desc">We map your market, define your positioning, and build a clear roadmap that turns ambition into a measurable growth plan.</p>
+      <div class="service-tags"><span class="service-tag">Positioning</span><span class="service-tag">Roadmapping</span><span class="service-tag">Competitor Analysis</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-title">Social Media Management</h3>
+      <p class="service-desc">From content calendars to community engagement, we manage your social presence so you can focus on running your business.</p>
+      <div class="service-tags"><span class="service-tag">Instagram</span><span class="service-tag">LinkedIn</span><span class="service-tag">TikTok</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3 class="service-title">Content Creation</h3>
+      <p class="service-desc">Scroll-stopping visuals, compelling copy, and on-brand storytelling that builds real audience connection and authority.</p>
+      <div class="service-tags"><span class="service-tag">Video</span><span class="service-tag">Copywriting</span><span class="service-tag">Design</span></div>
+    </div>
+  </div>
+  <div class="services-bottom">
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3 class="service-title">Paid Media</h3>
+      <p class="service-desc">Precision-targeted ad campaigns across Google, Meta, and TikTok — engineered for maximum ROAS and minimum wasted spend.</p>
+      <div class="service-tags"><span class="service-tag">Google Ads</span><span class="service-tag">Meta Ads</span><span class="service-tag">TikTok Ads</span><span class="service-tag">Retargeting</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3 class="service-title">Analytics</h3>
+      <p class="service-desc">Full-funnel tracking, custom dashboards, and actionable insights that tell you exactly what's working — and where to invest next.</p>
+      <div class="service-tags"><span class="service-tag">Reporting</span><span class="service-tag">GA4</span><span class="service-tag">Dashboards</span><span class="service-tag">Attribution</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">How We Work</p>
+      <h2 class="section-title">Our <em>proven</em> process</h2>
+    </div>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-circle">1</div>
+      <h3 class="step-title">Discover</h3>
+      <p class="step-desc">We audit your current presence, study your competitors, and map your biggest growth opportunities.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">2</div>
+      <h3 class="step-title">Strategize</h3>
+      <p class="step-desc">A custom roadmap built around your goals, budget, and audience — before a single penny is spent.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">3</div>
+      <h3 class="step-title">Execute</h3>
+      <p class="step-desc">Our team launches campaigns, creates content, and optimizes continuously while you focus on your business.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">4</div>
+      <h3 class="step-title">Scale</h3>
+      <p class="step-desc">What works gets amplified. We double down on winning channels and compound your results month over month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <blockquote class="about-quote">"We measure success in one currency — the growth of your business, not the size of our reports."</blockquote>
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow">Our Approach</p>
+    <p>Salim Agency was built by marketers who were tired of agencies that prioritized optics over outcomes. We obsess over the metrics that move your business forward — leads, revenue, and market share.</p>
+    <p>Every client gets a dedicated team, a clear strategy, and full transparency into what we're doing and why. No vanity metrics. No black-box reporting. Just honest work that drives real growth.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Client Results</p>
+      <h2 class="section-title">What our <em>clients</em> say</h2>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"Salim Agency took our Google Ads from breaking even to a 6× ROAS in under 90 days. The results were immediate and they've only gotten better."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RA</div>
+        <div><p class="testi-name">Rania Aziz</p><p class="testi-role">Founder, Lumé Skincare</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Their content strategy is methodical, creative, and genuinely effective. Our engagement tripled in four months."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KT</div>
+        <div><p class="testi-name">Karim Taleb</p><p class="testi-role">CMO, Nexora SaaS</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"The analytics dashboard they built gave us clarity we'd never had. We finally know what's actually driving our growth."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SD</div>
+        <div><p class="testi-name">Sofia Desroches</p><p class="testi-role">CEO, Atelier Home</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"They built our entire social presence from zero — strategy, content, ads. It felt like having an in-house team that actually cares."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MO</div>
+        <div><p class="testi-name">Marc Okonkwo</p><p class="testi-role">Director, Prism Ventures</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2>Let's talk about your <em>growth</em></h2>
+      <p>Tell us where you are and where you want to be. We'll put together a custom proposal — no obligation, no fluff.</p>
+      <div class="contact-detail"><strong>Email:</strong> hello@salimagency.com</div>
+      <div class="contact-detail"><strong>Phone:</strong> +1 (555) 000-0000</div>
+      <div class="contact-detail"><strong>Location:</strong> Your City, Country</div>
+    </div>
+    <div class="contact-right">
+      <div id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Salim">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Benali">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label for="company">Company / Website</label>
+          <input type="text" id="company" placeholder="yourcompany.com">
+        </div>
+        <div class="form-group">
+          <label for="service">Service You're Interested In</label>
+          <select id="service">
+            <option value="">Select a service...</option>
+            <option>Marketing Strategy</option>
+            <option>Social Media Management</option>
+            <option>Content Creation</option>
+            <option>Paid Media</option>
+            <option>Analytics</option>
+            <option>Full Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell Us About Your Goals</label>
+          <textarea id="message" placeholder="What are you trying to achieve? What's your budget range?"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send My Proposal Request →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <p>Thank you! We'll be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="cta-eyebrow">Let's Talk Growth</p>
+  <h2 class="cta-title">Ready to <em>dominate</em> your market?</h2>
+  <p class="cta-sub">Tell us your goals. We'll show you exactly how we'd get you there — no fluff, no pressure.</p>
+  <a href="#contact" class="btn-primary">Get a Free Proposal →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Salim Agency.</span>
+  <span class="footer-copy">© 2026 Salim Agency. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const email = document.getElementById('email').value;
+    const fname = document.getElementById('fname').value;
+    if (!fname || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
